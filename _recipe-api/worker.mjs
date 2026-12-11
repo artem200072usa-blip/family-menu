@@ -33,6 +33,15 @@ const metricUnits = new Map(Object.entries({
   tsp: 'ч. л.', tsps: 'ч. л.', teaspoons: 'ч. л.', tbsp: 'ст. л.', tbsps: 'ст. л.', tablespoons: 'ст. л.',
 }));
 const russian = /[а-яё]/i;
+const culinaryTerms = new Map([
+  ['morning banana split', 'Банана-сплит на завтрак'],
+  ['plain greek yogurt', 'греческий йогурт без добавок'],
+  ['sliced strawberries', 'клубника, нарезанная ломтиками'],
+  ['sliced banana', 'банан, нарезанный ломтиками'],
+  ['ground chicken breast', 'фарш из куриной грудки'],
+  ['peeled potatoes', 'очищенный картофель'],
+  ['grated cheese', 'тёртый сыр'],
+]);
 const blocked = /\b(salt|salty|stock cubes?|bouillon|soy sauce|chil(?:i|li)(?:es)?|black pepper|alcohol|wine|beer|brandy|vodka|unpasteuri[sz]ed|deep[- ]fr(?:y|ied))\b/i;
 const translator = '@cf/meta/m2m100-1.2b';
 
@@ -60,6 +69,7 @@ function canonical(value) {
 }
 
 async function translate(ai, text, source, target) {
+  if (target === 'ru' && culinaryTerms.has(normalize(text))) return culinaryTerms.get(normalize(text));
   if (!ai?.run) throw new RecipeError('translation');
   try {
     const reply = await ai.run(translator, { text, source_lang: source, target_lang: target });
