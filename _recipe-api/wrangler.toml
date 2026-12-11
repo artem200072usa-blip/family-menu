@@ -1,0 +1,16 @@
+name = "family-menu-recipes"
+main = "worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+APP_ORIGIN = "https://artem200072usa-blip.github.io"
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "SEARCH_LIMIT"
+namespace_id = "972531"
+simple = { limit = 3, period = 60 }
