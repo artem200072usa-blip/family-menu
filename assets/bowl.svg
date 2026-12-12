@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 300" fill="none">
+ <defs>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+   <circle cx="2" cy="2" r="1.1" fill="#6c2039" opacity=".21"/>
+  </pattern>
+  <path id="star" d="M0-15Q1-2 12 0Q1 2 0 15Q-2 2-12 0Q-1-2 0-15Z"/>
+  <g id="eyes" fill="#491e29" stroke="none"><ellipse rx="3.6" ry="5.6" cx="-17"/><ellipse rx="3.6" ry="5.6" cx="17"/>
+   <path d="M-6 6Q0 14 6 6" stroke="#491e29" fill="none" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <ellipse cx="273" cy="273" rx="155" ry="12" fill="#efd5c6" opacity=".78"/>
+ <g stroke="#542433" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+  <!-- A wooden spoon behind the greens -->
+  <g transform="rotate(30 372 122)">
+   <path d="M360 92Q342 81 343 46C346-17 405-7 402 50Q400 86 378 93L382 228H357Z" fill="#eaa25b"/>
+   <ellipse cx="372" cy="49" rx="19" ry="30" fill="#f8c783" stroke-width="2.2"/>
+   <path d="M363 57Q358 34 373 29M367 122V97" stroke="#ffdfaa" stroke-width="4"/>
+  </g>
+  <!-- Leaves -->
+  <path d="M161 175C97 172 76 129 79 92C114 87 148 116 161 175Z" fill="#88a05b"/>
+  <path d="M146 164L95 108M113 128L112 110M124 140L104 136" stroke-width="2.6"/>
+  <path d="M344 172C351 105 395 93 430 101Q423 163 344 172Z" fill="#aabe63"/>
+  <path d="M361 155L413 112M386 134L388 117M377 142L398 139" stroke-width="2.6"/>
+  <!-- A carrot -->
+  <g transform="rotate(-27 182 117)">
+   <path d="M182 89C161 65 134 50 141 37Q146 29 163 43Q147 10 163 8Q177 6 181 43C188 16 198 13 204 21C214 34 191 66 182 89Z" fill="#7fa455"/>
+   <path d="M183 70L171 39" stroke-width="2.2"/>
+   <path d="M141 95C136 45 234 43 227 95C222 141 199 214 184 218Q163 221 141 95Z" fill="#ff994d"/>
+   <path d="M145 104Q152 107 164 106M214 78L223 77M154 133L165 134M202 130L218 129" stroke="#ac482c" stroke-width="3"/>
+   <path d="M155 88Q156 80 165 77" stroke="#ffcf83" stroke-width="6"/>
+   <path d="M223 86Q193 108 180 191L199 184Q220 136 223 86" stroke="none" fill="url(#dots)"/>
+   <use href="#eyes" transform="translate(182 93) scale(.83)"/>
+   <path d="M160 98h5M199 98h5" stroke="#ed6141" stroke-width="6"/>
+  </g>
+  <!-- A broccoli floret -->
+  <g transform="rotate(10 302 109)">
+   <path fill="#b3c769" d="M279 169L279 134L247 101L261 88L286 109L298 68L317 80L311 109L343 87L356 101L323 132L319 174Z"/>
+   <path fill="#739454" d="M257 108C221 107 213 68 244 60C233 34 268 17 285 34C297 4 343 10 346 43C377 36 393 81 368 93C373 113 345 126 331 112C322 126 292 130 284 111Q268 118 257 108Z"/>
+   <path fill="#93b865" stroke="none" d="M249 67Q243 40 270 42Q281 44 287 50Q311 11 333 39Q341 52 326 66Q292 58 279 78Z"/>
+   <path d="M242 76Q248 65 257 69Q255 53 273 53M305 36Q314 28 324 38M341 61Q356 53 362 74" stroke="#c6d87c" stroke-width="5"/>
+   <path d="M242 88Q244 96 253 95M333 98Q348 107 353 95" stroke-width="2.6"/>
+   <path d="M280 83L287 84M328 83L334 84" stroke="#ee9c75" stroke-width="8"/>
+   <use href="#eyes" transform="translate(307 76)"/>
+  </g>
+  <!-- A blushing tomato -->
+  <g transform="rotate(-6 231 157)">
+   <path d="M164 151C165 123 192 100 226 112C261 95 299 117 301 154Q301 213 229 214C188 212 159 190 164 151Z" fill="#f46752"/>
+   <path d="M173 163Q169 187 221 202Q305 201 298 143Q275 174 173 163" fill="url(#dots)" stroke="none"/>
+   <path d="M228 110Q214 92 197 96L212 109L188 119Q205 122 223 116Q224 128 240 131L235 115L260 115Q251 104 239 105L249 95Q235 94 228 110Z" fill="#76954b" stroke-width="2.8"/>
+   <path d="M176 145Q178 136 186 132" stroke-width="6" stroke="#ffb38b"/>
+   <ellipse cx="201" cy="154" rx="9" ry="5" fill="#dc4145" stroke="none"/>
+   <ellipse cx="262" cy="154" rx="9" ry="5" fill="#dc4145" stroke="none"/>
+   <use href="#eyes" transform="translate(231 145) scale(1.13)"/>
+  </g>
+  <g transform="rotate(20 339 159)">
+   <path d="M286 188Q285 114 339 114Q391 114 386 187Z" fill="#ffdf9a"/>
+   <path d="M305 141Q330 132 351 158M325 121L361 130M302 165L314 171" stroke="#dfa04c" stroke-width="5"/>
+  </g>
+  <!-- Striped stoneware -->
+  <path d="M204 241L208 264Q211 281 314 269L320 242Z" fill="#ffdfae"/>
+  <path d="M108 157Q129 265 257 264Q391 265 404 157Z" fill="#8a2946"/>
+  <path d="M376 161Q350 254 183 246Q249 273 322 249Q381 233 401 161Z" fill="#6a1e38" stroke="none"/>
+  <path d="M115 183Q251 211 398 182M123 200Q260 227 392 199" stroke="#ffcd9c" stroke-width="4"/>
+  <path d="M104 165Q252 192 409 162C419 160 417 146 406 146Q247 170 107 148C95 146 94 162 104 165Z" fill="#fff1d2"/>
+  <path d="M242 214Q248 198 259 210Q270 197 276 212Q280 221 260 234Q238 222 242 214Z" fill="#ffdac5" stroke="#8a2946" stroke-width="8" paint-order="stroke"/>
+  <!-- Loose little leaves and garnish -->
+  <path d="M398 252Q418 218 457 227Q433 260 398 252Z" fill="#91aa60" stroke-width="2.8"/>
+  <path d="M398 252L438 234" stroke-width="2.2"/>
+  <path d="M128 240Q91 255 69 227Q93 214 128 240Z" fill="#adbf6d" stroke-width="2.8"/>
+  <path d="M128 240L92 232" stroke-width="2.2"/>
+  <circle cx="149" cy="251" r="8" fill="#d95249" stroke-width="2.5"/><circle cx="384" cy="259" r="6" fill="#f3914c" stroke-width="2.5"/>
+ </g>
+ <g fill="#e4993c">
+  <use href="#star" transform="translate(61 160) scale(1.15)"/><use href="#star" transform="translate(224 28) scale(.8)"/>
+  <use href="#star" transform="translate(450 166) scale(1.25)"/><use href="#star" transform="translate(473 146) scale(.6)"/>
+ </g>
+ <g fill="none" stroke="#9e4252" stroke-width="4.3" stroke-linecap="round">
+  <path d="M68 72L51 62M87 59L80 41M451 99L470 90M433 86L443 72"/>
+ </g>
+ <g fill="#b05260"><circle cx="76" cy="184" r="3.2"/><circle cx="429" cy="201" r="3.2"/><circle cx="238" cy="45" r="3.5"/></g>
+</svg>

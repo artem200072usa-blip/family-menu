@@ -3,122 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FAF8EF">
+  <meta name="theme-color" content="#fff8f2">
   <meta name="color-scheme" content="light">
-  <meta name="recipe-api" content="https://family-menu-recipes.artem-family-menu.workers.dev/recipes">
-  <title>Семейное меню</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="referrer" content="no-referrer">
+  <title>Семейное меню · Рецепты для детей</title>
+  <link rel="icon" href="assets/bowl.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/nunito.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=261212a">
   <script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
-  <script src="app.js" defer></script>
+  <script defer src="ingredients.js?v=261212a"></script>
+  <script defer src="toddler-recipes.js?v=261212a"></script>
+  <script defer src="catalog.js?v=261212a"></script>
+  <script defer src="foods.js?v=261212a"></script>
+  <script defer src="profile.js?v=261212a"></script>
+  <script defer src="recipes.js?v=261212a"></script>
+  <script defer src="app.js?v=261212a"></script>
 </head>
 <body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-bowl" viewBox="0 0 32 32"><path d="M2.5 15h27c.5 12-24.5 17-27 0Zm9 12.5h9"/><path d="M16 12c-1.6-1.5-6.7-4.1-5.3-7.5 1-2.7 4.2-2 5.3-.1 1-1.9 4.4-2.6 5.4 0C22.7 8 17.6 10.5 16 12Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="9.5" r="3.1"/><path d="M5.5 18.5c2-5.5 11-5.5 13 0"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM1 12h3m16 0h3M3 7l16-3M8 5l-.2-1a1 1 0 0 1 1-1.2l3-.6A1 1 0 0 1 13 3l.2 1"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5.8a5.6 5.6 0 0 0-8.5.7 5.6 5.6 0 0 0-8.5-.7C-1 10.6 5 16.8 12 21c7-4.2 13-10.4 8.5-15.2Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M2 9h20l-2 10a2 2 0 0 1-2 1.5H6A2 2 0 0 1 4 19zm4 0 4-6m8 6-4-6M9 13l.5 4m5.5-4-.5 4"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><g transform="rotate(-16 12 12)"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path stroke-width="2.8" d="M8 8h.1m7.9 0h.1M8 16h.1m7.9 0h.1M12 12h.1"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.5 4C10.8 11.6 11 12 18 13.5c-7 1.5-7.2 2-8.5 9-1.5-7-1.8-7.5-8.5-9 6.7-1.5 7-1.9 8.5-9.5ZM19 1v7m-3.5-3.5h7M20 17v4m-2-2h4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+  </svg>
+
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="wrap header-inner">
       <button class="brand" type="button" data-go="home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-9M12 15C6 15 3 12 3 7c5 0 9 2 9 8ZM12 11c0-5 3-8 9-8 0 5-3 8-9 8Z"/></svg></span>
-        Семейное меню
+        <span class="mark"><svg><use href="#i-bowl"/></svg></span>Семейное меню
       </button>
-      <button class="control secondary profile-link" type="button" data-go="profile">Профиль</button>
+      <nav aria-label="Основная навигация">
+        <button type="button" data-go="home" aria-current="page"><svg><use href="#i-pot"/></svg>Подбор</button>
+        <button type="button" data-go="favorites"><svg><use href="#i-heart"/></svg>Избранное</button>
+        <button type="button" data-go="profile"><svg><use href="#i-user"/></svg><span>Профиль</span></button>
+      </nav>
+      <button type="button" class="profile-link" data-go="profile"><svg><use href="#i-user"/></svg><span id="profile-label">Профиль ребёнка</span></button>
     </div>
   </header>
 
-  <main class="shell">
-    <section id="home" class="view home" aria-labelledby="home-title">
+  <main class="wrap">
+    <noscript>Для подбора блюд включите JavaScript в браузере.</noscript>
+    <p id="storage-warning" class="notice" role="status" hidden></p>
+    <section id="home" class="view" aria-labelledby="home-title">
       <div class="hero">
-        <img class="hero-photo" src="assets/hero.jpg" alt="" width="960" height="640" fetchpriority="high">
-        <div class="hero-copy">
-          <p class="eyebrow">Детское меню</p>
-          <h1 id="home-title" tabindex="-1">Что сегодня <em>приготовим?</em></h1>
-          <p>Подберите блюда для ребёнка из продуктов, которые уже есть дома.</p>
-          <button class="control accent" id="start" type="button">Составить меню <span aria-hidden="true">→</span></button>
+        <div class="hero-title">
+          <h1 id="home-title" tabindex="-1">Что сегодня<br><em>приготовим?</em></h1>
         </div>
-      </div>
-      <div class="home-note">
-        <div>
-          <p class="eyebrow">С чего начать</p>
-          <h2>От продуктов к рецепту</h2>
-        </div>
-        <ol><li>Заполните профиль ребёнка</li><li>Перечислите продукты</li><li>Выберите подходящее блюдо</li></ol>
-      </div>
-    </section>
-
-    <section id="profile" class="view flow" aria-labelledby="profile-title" hidden>
-      <div class="flow-head">
-        <button class="control back" type="button" data-back>← Назад</button>
-        <p class="eyebrow">Шаг 1 из 2</p>
-        <h1 id="profile-title" tabindex="-1">Профиль ребёнка</h1>
-        <p>Профиль хранится на этом устройстве. Каталог рассчитан на возраст от 12 до 35 месяцев.</p>
-      </div>
-      <form class="panel" id="profile-form">
-        <label for="age">Возраст в месяцах</label>
-        <input id="age" type="number" inputmode="numeric" min="1" max="215" placeholder="Например, 18" required>
-        <label for="allergy">Аллергии</label>
-        <input id="allergy" placeholder="Перечислите или напишите «нет»" required>
-        <label for="exclude">Исключить продукты</label>
-        <input id="exclude" placeholder="Перечислите или напишите «нет»" required>
-        <p id="statusText" class="notice peach" role="status" hidden></p>
-        <button class="control primary form-submit">Сохранить профиль <span aria-hidden="true">→</span></button>
-      </form>
-    </section>
-
-    <section id="pantry" class="view flow" aria-labelledby="pantry-title" hidden>
-      <div class="flow-head">
-        <button class="control back" type="button" data-back>← Назад</button>
-        <p class="eyebrow">Шаг 2 из 2</p>
-        <h1 id="pantry-title" tabindex="-1">Что есть дома?</h1>
-        <p>Перечислите продукты через запятую или с новой строки.</p>
+        <p>Подберём рецепты из ваших продуктов с учётом возраста и вкусов ребёнка.</p>
+        <img src="assets/bowl.svg" width="510" height="300" alt="" fetchpriority="high">
       </div>
       <form class="panel" id="pantry-form">
-        <label for="foods">Ваши продукты</label>
-        <textarea id="foods" rows="4" required placeholder="Куриный фарш, картофель, сыр, болгарский перец" aria-describedby="pantry-tip"></textarea>
-        <p id="pantry-tip" class="notice">Воду для варки можно не указывать.</p>
-        <button class="control primary form-submit">Подобрать блюда <span aria-hidden="true">→</span></button>
-        <button class="control secondary" id="random-recipes" type="button">5 случайных рецептов</button>
+        <div class="row heading">
+          <label for="foods"><svg><use href="#i-basket"/></svg>Что есть дома?</label>
+          <button type="button" class="text-btn" id="example">Вставить пример</button>
+        </div>
+        <textarea id="foods" rows="2" required maxlength="2500" aria-describedby="recognized" placeholder="Например, курица, рис, морковь и кабачок"></textarea>
+        <div id="recognized" aria-live="polite" hidden></div>
+        <div class="chips" id="quick" role="group" aria-label="Быстро добавить продукты"></div>
+        <div class="actions">
+          <button class="control primary" type="submit"><svg><use href="#i-spark"/></svg>Подобрать рецепты</button>
+          <button type="button" class="control secondary" id="random-recipes"><svg><use href="#i-dice"/></svg>5 случайных блюд</button>
+        </div>
+      </form>
+      <details class="help">
+        <summary><svg><use href="#i-info"/></svg>Как работает подбор?</summary>
+        <p>Пишите продукты через запятую, с новой строки или просто через пробел. Проверьте исправления перед готовкой. Вода для варки подразумевается, количество продуктов сверяйте с рецептом.</p>
+        <p>В первый раз укажите возраст и аллергии. Подбор идёт на устройстве по справочнику и кулинарным правилам. Случайные блюда учитывают профиль и могут требовать дополнительных продуктов.</p>
+        <p>Для детей от 6 месяцев, готовых к прикорму. Используйте уже знакомые продукты. При аллергии сверяйте состав и следы аллергенов на упаковке с рекомендациями врача.</p>
+      </details>
+    </section>
+
+    <section id="profile" class="view narrow" aria-labelledby="profile-title" hidden>
+      <button type="button" class="back" data-back><svg><use href="#i-back"/></svg>Назад</button>
+      <h1 id="profile-title" tabindex="-1">Профиль ребёнка</h1>
+      <p class="lead" id="profile-hint">Профиль сохранится в этом браузере на вашем устройстве.</p>
+      <form id="profile-form" class="panel">
+        <div class="field">
+          <label for="age">Возраст ребёнка</label>
+          <div class="age-row">
+            <input id="age" type="number" inputmode="numeric" min="6" max="215" step="1" placeholder="Например, 18" required aria-describedby="age-hint">
+            <select id="age-unit" aria-label="Единица возраста"><option value="1">Месяцы</option><option value="12">Полные годы</option></select>
+          </div>
+          <small id="age-hint">От 6 месяцев до 17 лет включительно</small>
+        </div>
+        <div class="field">
+          <label for="allergy">Аллергии</label>
+          <input id="allergy" type="text" maxlength="300" placeholder="Например, молоко, яйцо" required aria-describedby="statusText">
+          <label class="checkbox"><input type="checkbox" id="no-allergy">Нет известных аллергий</label>
+        </div>
+        <div class="field">
+          <label for="exclude">Исключить</label>
+          <input id="exclude" maxlength="300" placeholder="Что ребёнок не ест" aria-describedby="statusText">
+        </div>
+        <div class="field">
+          <label for="likes">Любимые продукты</label>
+          <input id="likes" maxlength="300" placeholder="Например, бананы и творог">
+          <small id="likes-hint">Покажем блюда с ними в первую очередь.</small>
+        </div>
+        <p id="statusText" class="notice" role="alert" hidden></p>
+        <button class="control primary" id="save-profile">Сохранить профиль</button>
       </form>
     </section>
 
     <section id="results" class="view" aria-labelledby="results-title" hidden>
-      <div class="results-head">
-        <div>
-          <p class="eyebrow" id="results-kind">Подбор по продуктам</p>
-          <h1 id="results-title" tabindex="-1">Подходящие блюда</h1>
-          <p id="result-count" role="status"></p>
-        </div>
-        <div class="result-actions">
-          <button class="control secondary" type="button" data-go="pantry">К продуктам</button>
-          <button class="control primary" id="random-again" type="button" hidden>Ещё 5 идей</button>
-        </div>
+      <div class="row">
+        <button type="button" class="back" data-go="home"><svg><use href="#i-back"/></svg>К продуктам</button>
+        <button type="button" class="text-btn" id="random-again" hidden><svg><use href="#i-dice"/></svg>Ещё 5 идей</button>
       </div>
-      <p id="search-status" class="notice" role="status" hidden></p>
-      <div id="categories" class="categories" role="group" aria-label="Категории блюд"></div>
+      <h1 id="results-title" tabindex="-1">Подходящие блюда</h1>
+      <p class="lead" id="result-count" role="status"></p>
+      <div id="search-status" class="notice" hidden></div>
+      <div id="categories" class="chips" role="group" aria-label="Категории блюд"></div>
       <div id="meals" class="meal-grid"></div>
-      <p id="result-note" class="notice peach" hidden></p>
+      <div id="result-note" class="empty" hidden>
+        <img src="assets/dishes/soup.svg" alt="" width="128" height="128">
+        <h2></h2>
+        <p></p>
+        <button class="control primary" type="button" data-go="home">К продуктам <svg><use href="#i-forward"/></svg></button>
+      </div>
     </section>
 
-    <section id="card" class="view" aria-labelledby="card-title" hidden>
-      <button class="control back" type="button" data-back>← К блюдам</button>
-      <article id="recipe" class="recipe"></article>
+    <section id="card" class="view narrow" aria-labelledby="card-title" hidden>
+      <div class="row">
+        <button class="back" type="button" data-back><svg><use href="#i-back"/></svg>К блюдам</button>
+        <button class="text-btn save" type="button" id="save-card"><svg><use href="#i-heart"/></svg><span></span></button>
+      </div>
+      <article id="recipe" class="panel"></article>
     </section>
   </main>
-
-  <nav class="bottom-nav" aria-label="Основная навигация">
-    <div class="bottom-inner">
-      <button type="button" data-go="home" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Главная</button>
-      <button type="button" data-go="planner"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h11v14H5V5h3m0-2h8v4H8zM9 11h6m-6 4h6"/></svg>Подбор блюд</button>
-      <button type="button" data-go="profile"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>Профиль</button>
-    </div>
-  </nav>
-
   <template id="meal-template">
-    <button class="meal" type="button">
-      <span class="meal-media"><img alt="" loading="lazy" decoding="async"><span class="meal-time"></span></span>
-      <span class="meal-body">
-        <span class="meal-category"></span>
-        <strong class="meal-title"></strong>
-        <span class="meal-ingredients"></span>
-        <span class="meal-link">Рецепт <span aria-hidden="true">↗</span></span>
-      </span>
-    </button>
+    <article class="meal">
+      <button class="meal-open" type="button">
+        <span class="meal-art"><img alt="" width="124" height="124" loading="lazy"></span>
+        <span class="meal-body">
+          <span class="meal-meta"><svg><use href="#i-clock"/></svg><span class="meal-time"></span></span>
+          <strong></strong>
+          <span class="meal-ingredients"></span>
+        </span>
+      </button>
+      <button type="button" class="save"><svg><use href="#i-heart"/></svg></button>
+    </article>
   </template>
 </body>
 </html>
