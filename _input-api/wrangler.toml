@@ -1,0 +1,32 @@
+name = "family-menu-input"
+main = "worker.mjs"
+compatibility_date = "2026-12-12"
+workers_dev = true
+preview_urls = false
+
+[vars]
+APP_ORIGIN = "https://artem200072usa-blip.github.io"
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "972532"
+simple = { limit = 6, period = 60 }
+
+[[durable_objects.bindings]]
+name = "CAP"
+class_name = "DailyCap"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DailyCap"]
+
+[observability]
+enabled = true
+head_sampling_rate = 0.05
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.01

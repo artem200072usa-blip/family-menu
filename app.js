@@ -60,7 +60,7 @@ function refreshProfile() {
 function show(view, scrollTop = 0) {
   current = view;
   for (const section of document.querySelectorAll('.view')) section.hidden = section.id !== view;
-  const tab = view === 'profile' ? 'profile' : view !== 'home' && mode === 'favorites' ? 'favorites' : 'home';
+  const tab = ['profile','home'].includes(view) ? view : ['favorites','week'].includes(mode) ? mode : 'home';
   for (const control of document.querySelectorAll('nav button')) {
     if (control.dataset.go === tab) control.setAttribute('aria-current','page');
     else control.removeAttribute('aria-current');
@@ -73,8 +73,10 @@ function show(view, scrollTop = 0) {
   window.scrollTo(0,scrollTop);
 }
 function back() {
+  if (byId('media-dialog').open) { byId('media-dialog').close(); return; }
   if (current === 'card') {
-    if (mode === 'favorites') displayResults('favorites', resultsScroll);
+    if (mode === 'week') { renderDay(); show('week', resultsScroll); }
+    else if (mode === 'favorites') displayResults('favorites', resultsScroll);
     else {
       renderMeals();
       show('results',resultsScroll);
@@ -87,7 +89,7 @@ function back() {
 function go(destination) {
   if (destination === 'profile') {
     if (current !== 'profile') editProfile('');
-  } else if (destination === 'favorites') start('favorites');
+  } else if (['favorites','week'].includes(destination)) start(destination);
   else { pending = ''; show('home'); }
 }
 for (const el of document.querySelectorAll('[data-go]')) el.addEventListener('click', () => go(el.dataset.go));
@@ -144,7 +146,7 @@ function editProfile(next) {
     'Профиль сохранится в этом браузере на вашем устройстве.';
   message('statusText', saved && profile.error ? profile.error : '');
   if (profile.field) byId(profile.field).closest('.field').append(byId('statusText'));
-  byId('save-profile').textContent = next === 'favorites' ? 'Сохранить и открыть избранное' :
+  byId('save-profile').textContent = next === 'week' ? 'Сохранить и составить меню' : next === 'favorites' ? 'Сохранить и открыть избранное' :
     next ? 'Сохранить и подобрать блюда' : 'Сохранить профиль';
   show('profile');
 }
@@ -164,6 +166,9 @@ byId('profile-form').addEventListener('submit',event => {
   }
   saved = data;
   profile = validated;
+  try {
+    for (const key of ['own','common','source']) localStorage.removeItem('family.week.' + key);
+  } catch {}
   saveLocal('profile',saved);
   refreshProfile();
   preview();
@@ -333,7 +338,12 @@ function toggleFavorite(button, recipe) {
 byId('save-card').addEventListener('click',() => toggleFavorite(byId('save-card'),selectedRecipe));
 function start(next) {
   if (profile.error) { editProfile(next); return; }
+  if (next === 'week') { openWeek(); return; }
   activeCategory = 'all';
+  if (next !== mode || current !== 'results') {
+    byId('meal-type').value = '';
+    byId('max-time').value = '';
+  }
   displayResults(next);
 }
 const allergyNotice = 'Фильтр учитывает известные ингредиенты. Проверьте состав упаковок и возможные следы аллергенов. При сомнениях не используйте продукт.';
@@ -345,7 +355,7 @@ function displayResults(next,scrollTop=0) {
   if (mode === 'pantry') {
     parsed = preview();
     products = parsed.products;
-    matches = generateRecipes(products,profile);
+    matches = generateRecipes(products,profile,Infinity);
     lines.push(...describeInput(parsed,profile));
   } else if (mode === 'random') {
     pickRandom();
@@ -363,12 +373,31 @@ function displayResults(next,scrollTop=0) {
   status.hidden = !lines.length;
   byId('results-title').textContent = titles[mode];
   byId('random-again').hidden = mode !== 'random';
-  renderCategories();
-  renderMeals();
+  byId('meal-type').querySelector('[value=snack]').disabled = profile.age < 12;
+  applyFilters();
   show('results',scrollTop);
 }
+let filtered = [];
+function applyFilters() {
+  const type = byId('meal-type').value;
+  const minutes = Number(byId('max-time').value);
+  filtered = matchingMeals(matches,type,minutes);
+  byId('filters').hidden = !matches.length;
+  byId('clear-filters').hidden = !type && !minutes;
+  renderCategories();
+  renderMeals();
+}
+for (const id of ['meal-type','max-time']) byId(id).addEventListener('change',() => {
+  activeCategory = 'all';
+  applyFilters();
+});
+byId('clear-filters').addEventListener('click',() => {
+  activeCategory = 'all';
+  byId('meal-type').value = byId('max-time').value = '';
+  applyFilters();
+});
 function renderCategories() {
-  const available = new Set(matches.map(r => r.kind));
+  const available = new Set(filtered.map(r => r.kind));
   if (!available.has(activeCategory)) activeCategory = 'all';
   const controls = byId('categories');
   controls.hidden = available.size < 2;
@@ -399,7 +428,8 @@ function createMeal(recipe,index) {
   return card;
 }
 function renderMeals() {
-  const shown = matches.filter(recipe => activeCategory === 'all' || recipe.kind === activeCategory);
+  const shown = filtered.filter(recipe => activeCategory === 'all' || recipe.kind === activeCategory)
+    .slice(0,mode === 'pantry' ? 24 : Infinity);
   const n = shown.length;
   const form = n % 10, plural = n % 100 >= 11 && n % 100 <= 14;
   const word = !plural && form === 1 ? 'рецепт' : !plural && form >= 2 && form <= 4 ? 'рецепта' : 'рецептов';
@@ -407,6 +437,12 @@ function renderMeals() {
   byId('meals').replaceChildren(...shown.map(createMeal));
   const note = byId('result-note');
   note.hidden = n > 0;
+  if (!n && matches.length) {
+    note.querySelector('.choices')?.remove();
+    note.querySelector('h2').textContent = 'По этим фильтрам блюд нет';
+    note.querySelector('p').textContent = 'Увеличьте время готовки или сбросьте фильтры выше.';
+    return;
+  }
   if (!n) {
     note.querySelector('h2').textContent = mode === 'favorites' ? 'Здесь будут любимые блюда' : 'Пока нет подходящего блюда';
     const suggestions = mode === 'pantry' ? missingOptions() : [];
@@ -442,6 +478,7 @@ function missingOptions() {
   return options;
 }
 function openRecipe(recipe) {
+  byId('card').querySelector('[data-back]').lastChild.textContent = mode === 'week' ? 'К меню' : 'К блюдам';
   selectedRecipe = recipe;
   resultsScroll = window.scrollY;
   if (mode === 'favorites') products = favorites.get(recipe.id).products;
@@ -497,3 +534,108 @@ refreshProfile();
 preview();
 if (window.Telegram?.WebApp) connectTelegram();
 else byId('telegram-sdk').addEventListener('load',connectTelegram,{once:true});
+
+let week;
+function saveWeek() {
+  const {start,source,days,day} = week;
+  const ids = days.map(day => Object.fromEntries(Object.entries(day).map(([slot,r]) => [slot,r?.id || null])));
+  saveLocal('week.' + source,{start,source,ids,products,day});
+  saveLocal('week.source',source);
+}
+function openWeek(requested) {
+  mode = 'week';
+  const parsed = normalizePantryFoods(input.value,known);
+  const own = Boolean(input.value.trim());
+  const source = requested || (own ? 'own' : loadLocal('week.source','common') === 'own' ? 'own' : 'common');
+  const stored = loadLocal('week.' + source,{});
+  if (source === 'own' && !own && !(Array.isArray(stored.products) && stored.products.length)) {
+    show('home');
+    input.focus();
+    return;
+  }
+  products = source === 'common' ? [...new Set([...common,...profile.likes].filter(name => foods.has(name)))] :
+    own ? parsed.products : stored.products.filter(name => known.has(name));
+  const pool = generateRecipes(products,profile,Infinity);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const reuse = stored.source === source && JSON.stringify(products) === JSON.stringify(stored.products)
+    && stored.start <= today.getTime() && dayAt(stored.start,7) > today;
+  const restored = reuse && restoreDays(stored.ids,pool,profile);
+  const start = restored ? stored.start : today.getTime();
+  const todayIndex = Math.max(0,Array.from({length:7},(_,i) => dayAt(start,i)).findIndex(date => date.toDateString() === today.toDateString()));
+  const day = restored && Number.isInteger(stored.day) && stored.day >= todayIndex && stored.day < 7 ? stored.day : todayIndex;
+  const days = restored || buildWeek(pool,profile);
+  week = {source,pool,days,start,day};
+  if (days.some(row => Object.values(row).some(Boolean))) saveWeek();
+  const ownMode = source === 'own';
+  byId('week-own').setAttribute('aria-pressed',String(ownMode));
+  byId('week-common').setAttribute('aria-pressed',String(!ownMode));
+  byId('week-info').textContent = ageLabel(profile.age) + ' · ' + (profile.age < 12 ?
+    'Идеи для прикорма. Используйте только уже знакомые продукты, если ребёнок готов к прикорму.' :
+    'Завтраки, обеды и ужины на семь дней');
+  const summary = ownMode ? (own ? describeInput(parsed,profile) : []) : ['Для этого меню могут понадобиться дополнительные продукты.'];
+  if (ownMode && !own) {
+    summary.push('Используем сохранённый список. Изменить его можно на вкладке «Подбор».');
+    input.value = products.join(', ');
+    preview();
+  }
+  if (days.some(row => Object.values(row).some(r => !r))) summary.push('Для части блюд не хватает продуктов. Можно перейти к обычному набору.');
+  if (profile.hasAllergy) summary.push(allergyNotice);
+  message('week-notice',summary.join(' '));
+  renderDay();
+  show('week');
+}
+byId('week-own').addEventListener('click',() => openWeek('own'));
+byId('week-common').addEventListener('click',() => openWeek('common'));
+byId('new-week').addEventListener('click',() => {
+  week.days = buildWeek(week.pool,profile,week.days);
+  saveWeek();
+  renderDay();
+  message('swap-status','Меню обновлено. При коротком списке блюда могут повторяться.');
+});
+function renderDay() {
+  const {start,days,day,pool} = week;
+  const bar = byId('days');
+  bar.replaceChildren();
+  days.forEach((row,index) => {
+    const date = dayAt(start,index);
+    const button = addText(bar,'button',date.toLocaleDateString('ru-RU',{weekday:'short'}));
+    addText(button,'strong',date.getDate());
+    button.setAttribute('aria-pressed',String(index === day));
+    button.setAttribute('aria-label',date.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}));
+    button.onclick = () => { week.day=index; saveWeek(); renderDay(); bar.children[index].focus({preventScroll:true}); };
+  });
+  const date = dayAt(start,day);
+  byId('day-title').textContent = date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  const area = byId('day-meals');
+  area.replaceChildren();
+  message('swap-status','');
+  byId('new-week').disabled = !pool.length;
+  for (const [slot,recipe] of Object.entries(days[day])) {
+    const section = addText(area,'section','','slot');
+    const header = addText(section,'div','','row');
+    addText(header,'h3',mealLabels[slot]);
+    if (recipe) {
+      const replace = addText(header,'button','Заменить','text-btn');
+      replace.prepend(icon('refresh'));
+      replace.onclick = () => {
+        const options = planChoices(pool,slot,profile.age);
+        const next = chooseSlot(options,days,day,slot,profile.likes);
+        if (!next) {
+          message('swap-status','Других подходящих вариантов пока нет. Попробуйте расширить список продуктов.');
+          replace.textContent = 'Нет замены';
+          return;
+        }
+        days[day][slot] = next;
+        saveWeek();
+        renderDay();
+        message('swap-status','Блюдо заменено. Изменения сохранены в меню.');
+      };
+      section.append(createMeal(recipe,0));
+    } else {
+      const add = addText(section,'button','Добавьте продукты для подбора','text-btn');
+      add.append(icon('forward'));
+      add.onclick = () => { show('home'); input.focus(); };
+    }
+  }
+}

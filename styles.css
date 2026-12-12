@@ -258,3 +258,57 @@ summary::-webkit-details-marker {display:none}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
 }
+
+/* Media capture, filters and meal planner */
+.media-actions,.week-source {display:flex; gap:8px; margin:10px 0}
+.media-actions button,.week-source button {min-height:43px; padding:8px 18px; border-radius:14px; color:var(--wine); font-size:.94rem; background:var(--cream); border:1px solid var(--line)}
+.media-actions button:hover,.week-source button:hover {background:var(--blush)}
+.media-actions button {background:white}
+#media-dialog {background:#fffdfb; color:var(--ink); width:min(440px,94vw); max-height:85vh; border:0; border-radius:24px; padding:22px; box-shadow:0 12px 55px #4f172650; overscroll-behavior:contain}
+#media-dialog[open] {animation:arrive .2s ease-out}
+#media-dialog::backdrop {background:#39142185}
+body:has(dialog[open]) {overflow:hidden}
+#close-media {font-size:1.75rem; width:40px; height:40px; border-radius:50%; color:var(--wine); background:var(--blush)}
+#media-dialog small,#media-info {display:block; color:var(--muted); margin:10px 0}
+#media-controls,#media-result {display:grid; gap:9px; margin:14px 0}
+#media-dialog .control {min-height:48px}
+#media-status,#swap-status {color:var(--wine); margin-block:12px; font-size:.95rem}
+#media-dialog audio {width:100%}
+#photo-preview {max-height:24vh; margin:auto; border-radius:14px; object-fit:contain}
+.recording:before {content:''; width:12px; height:12px; border-radius:3px; background:#fff}
+button:disabled {opacity:.68; cursor:default}
+.filters {display:flex; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:16px}
+.filters label {display:grid; font-weight:800; font-size:.89rem; color:var(--muted); gap:5px}
+.filters select {background:white; padding:10px 14px; min-height:46px; color:var(--wine); border-radius:14px; font-size:1rem; min-width:172px}
+.week-source {padding:5px; background:var(--blush); border-radius:18px}
+.week-source button {flex:1; background:transparent; padding:9px 5px; line-height:1.18; border:none}
+.week-source button[aria-pressed=true] {background:white; box-shadow:0 2px 6px #64303213}
+#days {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin:22px 0}
+#days button {flex-direction:column; font-size:.79rem; text-transform:uppercase; color:var(--muted); padding:10px 0; gap:3px; border-radius:15px; background:white; border:1px solid var(--line)}
+#days strong {font-size:1.15rem; line-height:1.25}
+#days [aria-pressed=true] {background:var(--wine); border-color:var(--wine); color:white}
+.slot {margin-top:14px}
+.slot h3 {margin:8px 0; color:var(--wine); font-size:1.04rem; font-weight:900}
+.slot .text-btn {color:var(--rosy); font-size:.88rem}
+.slot .meal-art {flex-basis:22%}
+.slot .meal-art img {max-width:100px}
+@media (min-width:741px) and (max-width:940px) {
+  .header-inner,nav {gap:3px}
+  nav button,.profile-link {font-size:.865rem; padding-inline:8px; gap:6px}
+  .profile-link {margin:0}
+}
+@media (max-width:740px) {
+  .filters {gap:8px}
+  .filters label {flex:1; min-width:0}
+  .filters select {min-width:0; padding:9px 5px}
+  #clear-filters {width:100%; min-height:36px}
+  .media-actions button {flex:1}
+  #days {gap:4px}
+  #days button {border-radius:12px}
+}
+@media (max-width:400px) {
+  nav button,nav button[data-go="profile"] {font-size:.71rem}
+  .media-actions button {padding-inline:6px; font-size:.9rem}
+  .week-source button {font-size:.85rem}
+  .filters select {font-size:.925rem}
+}

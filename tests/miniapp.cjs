@@ -10,10 +10,13 @@ const base = process.argv[2] || pathToFileURL(path.resolve(__dirname,'..') + pat
 async function testApp(browser) {
   const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const errors = [];
+  const uploads = [];
+  const inputServer = 'https://family-menu-input.artem-family-menu.workers.dev/';
   page.on('pageerror',error => errors.push(error.message));
   page.on('response',response => { if (response.status() >= 400) errors.push(response.url()); });
   page.on('request',req => {
-    if (!req.url().startsWith(base) && !req.url().startsWith('https://telegram.org/js/')) errors.push(req.url());
+    if (!req.url().startsWith(base) && !req.url().startsWith('blob:') && !req.url().startsWith(inputServer)
+      && !req.url().startsWith('https://telegram.org/js/')) errors.push(req.url());
   });
   // Simulate the Mini App API without a Telegram account. No real user data.
   await page.route('https://telegram.org/js/**',route => route.fulfill({
@@ -21,6 +24,15 @@ async function testApp(browser) {
     body:`window.Telegram={WebApp:{initData:'test', ready(){window.ready=true},isVersionAtLeast(){return true},
       BackButton:{show(){},hide(){},onClick(callback){window.testBack=callback}}}};`,
   }));
+  await page.route(inputServer+'**',async route=>{
+    const req = route.request();
+    const data=req.postDataBuffer();
+    uploads.push([req.headers()['content-type'],data.subarray(0,2).toString('hex')]);
+    await route.fulfill({json:{text:'Морковка, рис'},headers:{'Access-Control-Allow-Origin':'*'}});
+  });
+  await page.addInitScript(() => {
+    if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = async () => { throw new Error('test denial'); };
+  });
   page.setDefaultTimeout(7500);
   const click = css => page.locator(css).first().click();
   const fill = (id,value) => page.fill('#'+id,value);
@@ -113,6 +125,48 @@ async function testApp(browser) {
   assert.equal((await meals()).length,2);
   await click('.meal .save');
   assert.equal((await meals()).length,1);
+  await click(home);
+  await fill('foods','индeйка');
+  await click('#photo');
+  await page.setInputFiles('#media-file',path.join(__dirname,'..','assets','hero.jpg'));
+  await visible('recognize');
+  assert.equal(uploads.length,0);
+  await click('#recognize');
+  await visible('transcript');
+  await fill('transcript','морковь, курица, рис, овсянка, яблоко, яйцо, творог');
+  await click('#add-items');
+  assert.equal(await page.inputValue('#foods'),'индeйка\nморковь, курица, рис, овсянка, яблоко, яйцо, творог');
+  assert.deepEqual(uploads,[['image/jpeg','ffd8']]);
+  await click('#voice');
+  await click('#record');
+  await visible('media-status');
+  assert.match(await page.textContent('#media-status'),/Нет доступа/);
+  await page.evaluate(()=>window.testBack());
+  await click(submit);
+  await page.selectOption('#meal-type','breakfast');
+  await page.selectOption('#max-time','20');
+  assert.ok((await meals()).length>0);
+  assert.ok((await page.locator('.meal-time').allTextContents()).every(t=>parseInt(t)<=20));
+  await click('#clear-filters');
+  await click('nav [data-go=week]');
+  assert.equal(await page.locator('#days button').count(),7);
+  await click('#days button:nth-child(3)');
+  const title = () => page.locator('#day-meals strong').first().textContent();
+  const before=await title();
+  await click('.slot .text-btn');
+  const after=await title();
+  assert.notEqual(after,before);
+  await click('#day-meals .meal-open');
+  await page.evaluate(()=>window.testBack());
+  await visible('week');
+  assert.equal(await title(),after);
+  await page.reload();
+  await click('nav [data-go=week]');
+  assert.equal(await title(),after);
+  assert.equal(await page.getAttribute('#days button:nth-child(3)','aria-pressed'),'true');
+  await click('#week-common');
+  await click('#new-week');
+  assert.equal(await page.locator('#day-meals .meal').count(),3);
   assert.deepEqual(errors,[]);
   console.log('Mini App OK',base);
 }
